@@ -1,0 +1,16 @@
+{
+  "name": "stream915-android",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Android TWA wrapper for stream915.shop PWA, built with Bubblewrap.",
+  "scripts": {
+    "bw": "bubblewrap",
+    "init": "bubblewrap init --manifest=https://stream915.shop/manifest.webmanifest",
+    "update": "bubblewrap update",
+    "build": "bubblewrap build",
+    "doctor": "bubblewrap doctor"
+  },
+  "devDependencies": {
+    "@bubblewrap/cli": "^1.23.1"
+  }
+}

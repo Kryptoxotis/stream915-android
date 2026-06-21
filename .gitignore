@@ -1,0 +1,42 @@
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json.bak
+
+# Bubblewrap / Android build outputs
+app/build/
+build/
+.gradle/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.idsig
+
+# Keep release APKs that we explicitly publish (overrides *.apk above)
+!releases/*.apk
+
+# Keystore — NEVER commit
+*.keystore
+*.jks
+android.keystore
+twa-manifest.json.bak
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Bubblewrap working files we don't need in git
+.bubblewrap/
+chromium/
+
+# Logs
+*.log
