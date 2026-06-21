@@ -25,23 +25,47 @@ Bubblewrap needs a JDK and the Android SDK. The recommended path is to let
 Bubblewrap install them itself into `~/.bubblewrap/` (it knows the exact
 versions it needs). If you'd rather install them yourself:
 
-- JDK 17 (Adoptium Temurin works)
+- JDK 17 (Adoptium Temurin x64). Note: Bubblewrap's installer downloads the
+  32-bit x86 JDK on Windows even on 64-bit machines, which OOMs during Gradle
+  builds. Grab the x64 build directly from
+  https://github.com/adoptium/temurin17-binaries/releases and point
+  `~/.bubblewrap/config.json` at it.
 - Android Studio Iguana or newer, with:
-  - Android SDK Platform 34 (Android 14)
-  - Android SDK Build-Tools 34.0.0
+  - Android SDK Platform 34 (Android 14, required by Bubblewrap)
+  - Android SDK Platform 36 (auto-installed by Android Gradle Plugin)
+  - Android SDK Build-Tools 34.0.0 and 35.0.0
   - Android SDK Command-line Tools (latest)
 
-Set `JAVA_HOME` and `ANDROID_HOME` env vars to point at them.
+Set `JAVA_HOME` and `ANDROID_HOME` env vars to point at them. If you use the
+auto-installed SDK at `~/.bubblewrap/android_sdk/`, create a junction so
+Bubblewrap finds sdkmanager at the legacy path it expects:
+
+```powershell
+New-Item -ItemType Junction `
+  -Path "$env:USERPROFILE\.bubblewrap\android_sdk\tools" `
+  -Target "$env:USERPROFILE\.bubblewrap\android_sdk\cmdline-tools\latest"
+```
+
+There is also a bug in `@bubblewrap/core@1.x` GradleWrapper.js where
+`gradlew.bat` is invoked without a `.\` prefix and fails on Windows with
+"is not recognized as an internal or external command". Patch
+`node_modules/@bubblewrap/core/dist/lib/GradleWrapper.js` to use
+`.\\gradlew.bat`. This patch is currently NOT committed, so you'll need to
+re-apply it after `npm install`.
 
 ## Build the APK
 
 ```powershell
 npm install
+$env:BUBBLEWRAP_KEYSTORE_PASSWORD = "stream915-dev"
+$env:BUBBLEWRAP_KEY_PASSWORD = "stream915-dev"
 npx bubblewrap build
 ```
 
 The signed APK lands at `app-release-signed.apk` in the project root. We copy
-it into `releases/stream915-X.Y.Z.apk` as part of every release.
+it into `releases/stream915-X.Y.Z.apk` as part of every release. The
+`BUBBLEWRAP_*_PASSWORD` env vars skip the interactive password prompts
+(Bubblewrap's prompts crash on non-TTY stdin).
 
 ## Install on an Android phone
 
@@ -125,9 +149,13 @@ freshly-signed build. Treat this file like a credential.
 To regenerate a keystore from scratch (only if you're starting over):
 
 ```powershell
-keytool -genkey -v `
-  -keystore C:\Users\Aidan\spectre\github\stream915-android-keystore\android.keystore `
-  -alias android -keyalg RSA -keysize 2048 -validity 10000
+$KS = "C:\Users\Aidan\spectre\github\stream915-android-keystore\android.keystore"
+New-Item -ItemType Directory -Force (Split-Path $KS) | Out-Null
+& "$env:USERPROFILE\.bubblewrap\jdk\jdk-17.0.11+9\bin\keytool.exe" `
+  -genkeypair -v -keystore $KS -alias android `
+  -keyalg RSA -keysize 2048 -validity 10000 `
+  -storepass stream915-dev -keypass stream915-dev `
+  -dname "CN=Stream915, OU=Dev, O=Kryptoxotis, L=El Paso, ST=TX, C=US"
 ```
 
 ## Why TWA / Bubblewrap and not React Native or Capacitor
