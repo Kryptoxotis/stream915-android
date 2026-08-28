@@ -1,0 +1,42 @@
+{
+  "app/build.gradle": {
+    "mtime": 1782085342.0986135,
+    "ast_hash": "13f162766c856a7285231ac166ef442d",
+    "semantic_hash": "13f162766c856a7285231ac166ef442d"
+  },
+  "app/src/main/java/shop/stream915/twa/Application.java": {
+    "mtime": 1782085342.1011283,
+    "ast_hash": "52ed2c5f79f9c3b8320e21f6a3d2181e",
+    "semantic_hash": "52ed2c5f79f9c3b8320e21f6a3d2181e"
+  },
+  "app/src/main/java/shop/stream915/twa/DelegationService.java": {
+    "mtime": 1782085342.1001205,
+    "ast_hash": "3f371444f939b2c2ae02cdd611f0257d",
+    "semantic_hash": "3f371444f939b2c2ae02cdd611f0257d"
+  },
+  "app/src/main/java/shop/stream915/twa/LauncherActivity.java": {
+    "mtime": 1782085342.1011283,
+    "ast_hash": "ef0a28888fc7a62e5003401169bed5c2",
+    "semantic_hash": "ef0a28888fc7a62e5003401169bed5c2"
+  },
+  "build.gradle": {
+    "mtime": 1782084269.632988,
+    "ast_hash": "4aa64a40a35f0d3e19c6a60aa8064301",
+    "semantic_hash": "4aa64a40a35f0d3e19c6a60aa8064301"
+  },
+  "gradlew": {
+    "mtime": 1782084269.1091518,
+    "ast_hash": "6fb879f157b4ed904c6849aa34bb4c24",
+    "semantic_hash": "6fb879f157b4ed904c6849aa34bb4c24"
+  },
+  "package.json": {
+    "mtime": 1782084259.6273549,
+    "ast_hash": "a99ddeb4394bc7d49283b845834b9b23",
+    "semantic_hash": "a99ddeb4394bc7d49283b845834b9b23"
+  },
+  "settings.gradle": {
+    "mtime": 1782084269.680505,
+    "ast_hash": "a7fe1ac39169b5e5285a5e53662f251b",
+    "semantic_hash": "a7fe1ac39169b5e5285a5e53662f251b"
+  }
+}

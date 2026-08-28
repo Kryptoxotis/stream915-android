@@ -1,0 +1,123 @@
+{
+  "communities": {
+    "0": [
+      "android_net_uri",
+      "android_os_bundle",
+      "app_src_main_java_shop_stream915_twa_launcheractivity",
+      "app_src_main_java_shop_stream915_twa_launcheractivity_java_override",
+      "app_src_main_java_shop_stream915_twa_launcheractivity_launcheractivity",
+      "app_src_main_java_shop_stream915_twa_launcheractivity_launcheractivity_getlaunchingurl",
+      "app_src_main_java_shop_stream915_twa_launcheractivity_launcheractivity_oncreate",
+      "build"
+    ],
+    "1": [
+      "bubblewrap_cli",
+      "package",
+      "package_description",
+      "package_devdependencies",
+      "package_devdependencies_bubblewrap_cli",
+      "package_name",
+      "package_private",
+      "package_version"
+    ],
+    "2": [
+      "package_scripts",
+      "package_scripts_build",
+      "package_scripts_bw",
+      "package_scripts_doctor",
+      "package_scripts_init",
+      "package_scripts_update"
+    ],
+    "3": [
+      "app_src_main_java_shop_stream915_twa_application",
+      "app_src_main_java_shop_stream915_twa_application_application",
+      "app_src_main_java_shop_stream915_twa_application_application_oncreate",
+      "app_src_main_java_shop_stream915_twa_application_java_override"
+    ],
+    "4": [
+      "app_src_main_java_shop_stream915_twa_delegationservice",
+      "app_src_main_java_shop_stream915_twa_delegationservice_delegationservice",
+      "app_src_main_java_shop_stream915_twa_delegationservice_delegationservice_oncreate",
+      "app_src_main_java_shop_stream915_twa_delegationservice_java_override"
+    ],
+    "5": [
+      "gradlew",
+      "gradlew__entry",
+      "gradlew_die",
+      "gradlew_warn"
+    ],
+    "6": [
+      "app_build"
+    ],
+    "7": [
+      "settings"
+    ]
+  },
+  "cohesion": {
+    "0": 0.39285714285714285,
+    "1": 0.25,
+    "2": 0.3333333333333333,
+    "3": 0.6666666666666666,
+    "4": 0.6666666666666666,
+    "5": 0.8333333333333334,
+    "6": 1.0,
+    "7": 1.0
+  },
+  "gods": [
+    {
+      "id": "package_scripts",
+      "label": "scripts",
+      "degree": 6
+    },
+    {
+      "id": "app_src_main_java_shop_stream915_twa_launcheractivity_launcheractivity",
+      "label": "LauncherActivity",
+      "degree": 5
+    },
+    {
+      "id": "app_src_main_java_shop_stream915_twa_application_application",
+      "label": "Application",
+      "degree": 4
+    },
+    {
+      "id": "app_src_main_java_shop_stream915_twa_delegationservice_delegationservice",
+      "label": "DelegationService",
+      "degree": 4
+    },
+    {
+      "id": "package_devdependencies_bubblewrap_cli",
+      "label": "@bubblewrap/cli",
+      "degree": 2
+    },
+    {
+      "id": "package_private",
+      "label": "private",
+      "degree": 1
+    },
+    {
+      "id": "package_scripts_bw",
+      "label": "bw",
+      "degree": 1
+    },
+    {
+      "id": "package_scripts_init",
+      "label": "init",
+      "degree": 1
+    },
+    {
+      "id": "package_scripts_update",
+      "label": "update",
+      "degree": 1
+    },
+    {
+      "id": "package_scripts_build",
+      "label": "build",
+      "degree": 1
+    }
+  ],
+  "surprises": [],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

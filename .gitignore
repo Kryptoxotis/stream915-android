@@ -40,3 +40,7 @@ chromium/
 
 # Logs
 *.log
+
+# release binaries exceed GitHub 100MB limit, keep local only
+releases/*.apk
+*.apk
